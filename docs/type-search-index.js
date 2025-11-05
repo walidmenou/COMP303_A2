@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"Avatar"},{"p":"<Unnamed>","l":"MotionAlgorithm"},{"p":"<Unnamed>","l":"Obstacle"},{"p":"<Unnamed>","l":"RandomLinearMotion"},{"p":"<Unnamed>","l":"RandomMotion"},{"p":"<Unnamed>","l":"RandomMotionGameWithObstacles"}];updateSearchResults();
