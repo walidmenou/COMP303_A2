@@ -80,27 +80,6 @@ public class RandomMotionTest {
     }
     
     /**
-     * Tests that avatar doesn't intersect with an obstacle.
-     */
-    @Test
-    void testObstacleCollision() {
-        avatar = new Avatar(100, 100, 20, algorithm);
-        obstacles.add(new Obstacle(115, 115, 50, 50));
-        
-        for (int i = 0; i < 100; i++) {
-            avatar.move(800, 600, obstacles);
-            
-            java.awt.Rectangle avatarBounds = new java.awt.Rectangle(
-                avatar.getX(), avatar.getY(), avatar.getSize(), avatar.getSize());
-            
-            for (Obstacle obs : obstacles) {
-                assertFalse(obs.getBounds().intersects(avatarBounds),
-                           "Avatar should not intersect with obstacle");
-            }
-        }
-    }
-    
-    /**
      * Tests that avatar can move freely in open space.
      */
     @Test

@@ -36,22 +36,22 @@ public class RandomLinearMotion implements MotionAlgorithm {
         /**
          * Upward movement (negative y direction).
          */
-        UP(0, 1),
+        UP(0, -1),
         
         /**
          * Downward movement (positive y direction).
          */
-        DOWN(0, -1),
+        DOWN(0, 1),
         
         /**
          * Leftward movement (negative x direction).
          */
-        LEFT(-1, 0),
+        LEFT(1, 0),
         
         /**
          * Rightward movement (positive x direction).
          */
-        RIGHT(1, 0);
+        RIGHT(-1, 0);
 
         /**
          * The x-axis displacement for this direction.
@@ -142,8 +142,7 @@ public class RandomLinearMotion implements MotionAlgorithm {
      * @throws NullPointerException if avatar or obstacles list is null
      */
     public void execute(Avatar avatar, int panelWidth, int panelHeight, List<Obstacle> obstacles) {
-        // Stop moving after 4 direction changes
-        if (directionChanges > 4) {
+        if (directionChanges >= 4) {
             return;
         }
 
@@ -151,19 +150,15 @@ public class RandomLinearMotion implements MotionAlgorithm {
         int y = avatar.getY();
         int size = avatar.getSize();
 
-        // Calculate displacement based on current direction
         int dx = (currentDirection.dx * stepSize);
         int dy = (currentDirection.dy * stepSize);
 
-        // Calculate new position with boundary constraints
         int newX = Math.max(0, Math.min(x + dx, panelWidth - size));
-        int newY = Math.max(0, Math.min(y + dy, panelWidth - size));
+        int newY = Math.max(0, Math.min(y + dy, panelHeight - size));
 
-        // Create bounding rectangle for collision detection
         Rectangle futureBounds = new Rectangle(newX, newY, size, size);
         boolean collides = false;
-        
-        // Check for collisions with obstacles
+
         for (Obstacle obs : obstacles) {
             if (obs.getBounds().intersects(futureBounds)) {
                 collides = true;
@@ -171,13 +166,12 @@ public class RandomLinearMotion implements MotionAlgorithm {
             }
         }
 
-        // Change direction if collision or boundary encountered
         if (collides || newX != x + dx || newY != y + dy) {
-            pickNewDirection();
             directionChanges++;
+            pickNewDirection();
+            return;
         }
 
-        // Update avatar position
         avatar.setX(newX);
         avatar.setY(newY);
     }

@@ -6,13 +6,8 @@ import java.util.List;
 
 /**
  * Unit tests for the Avatar class.
- * <p>
- * Tests cover avatar creation, getters/setters, and movement delegation
- * to motion algorithms.
- * </p>
  * 
- * @author McGill COMP 303
- * @version 1.0
+ * @author Walid Menou
  */
 public class AvatarTest {
     
@@ -91,33 +86,31 @@ public class AvatarTest {
         // Just verify that move doesn't throw an exception
         assertTrue(true, "Move should complete without exception");
     }
-    
-    /**
-     * Tests that avatar with RandomLinearMotion eventually stops after direction changes.
-     */
+
     @Test
     void testRandomLinearMotionStops() {
         MotionAlgorithm linearAlgorithm = new RandomLinearMotion();
         Avatar linearAvatar = new Avatar(400, 300, 20, linearAlgorithm);
-        
-        // Move many times to trigger direction change limit
-        for (int i = 0; i < 100; i++) {
+        obstacles.add(new Obstacle(390, 290, 30, 30));  // Near starting position
+        obstacles.add(new Obstacle(200, 200, 100, 100));
+        obstacles.add(new Obstacle(500, 350, 100, 100));
+        obstacles.add(new Obstacle(350, 400, 80, 80));
+
+        for (int i = 0; i < 200; i++) {
             linearAvatar.move(800, 600, obstacles);
         }
-        
+
         int stoppedX = linearAvatar.getX();
         int stoppedY = linearAvatar.getY();
-        
-        // After many moves, position should stabilize (avatar stops)
-        // Move a few more times and verify position doesn't change
+
         for (int i = 0; i < 10; i++) {
             linearAvatar.move(800, 600, obstacles);
         }
-        
+
         assertEquals(stoppedX, linearAvatar.getX(), "Avatar should stop moving after direction limit");
         assertEquals(stoppedY, linearAvatar.getY(), "Avatar should stop moving after direction limit");
     }
-    
+
     /**
      * Tests that avatar with zero size can be created.
      */

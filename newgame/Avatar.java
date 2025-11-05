@@ -4,14 +4,8 @@ import java.util.List;
 
 /**
  * Represents an avatar in the random motion game.
- * <p>
- * An avatar is a circular entity that moves around the game panel according
- * to a specified motion algorithm. Each avatar has a position, size, color,
- * and an associated motion strategy that determines its movement behavior.
- * </p>
  * 
- * @author McGill COMP 303
- * @version 1.0
+ * @author Walid Menou
  * @see MotionAlgorithm
  * @see GamePanel
  */
@@ -48,10 +42,6 @@ public class Avatar {
 
     /**
      * Constructs a new Avatar with the specified parameters.
-     * <p>
-     * The avatar's color is randomly generated with RGB values between 100 and 255
-     * to ensure visibility against a black background.
-     * </p>
      * 
      * @param x the initial x-coordinate of the avatar
      * @param y the initial y-coordinate of the avatar
@@ -128,10 +118,6 @@ public class Avatar {
 
     /**
      * Moves the avatar according to its motion algorithm.
-     * <p>
-     * Delegates the movement calculation to the assigned motion algorithm,
-     * which handles collision detection and position updates.
-     * </p>
      * 
      * @param panelWidth the width of the game panel
      * @param panelHeight the height of the game panel
@@ -144,10 +130,6 @@ public class Avatar {
 
     /**
      * Renders the avatar on the screen.
-     * <p>
-     * Draws the avatar as a filled circle using its current position,
-     * size, and color.
-     * </p>
      * 
      * @param g the graphics context to draw on
      * @throws NullPointerException if g is null

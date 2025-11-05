@@ -8,8 +8,7 @@ import java.util.List;
  * movement strategies that can be assigned to avatars dynamically.
  * </p>
  * 
- * @author McGill COMP 303
- * @version 1.0
+ * @author Walid Menou
  * @see Avatar
  * @see RandomMotion
  * @see RandomLinearMotion
@@ -18,11 +17,6 @@ public interface MotionAlgorithm {
     
     /**
      * Executes the motion algorithm to update the avatar's position.
-     * <p>
-     * This method is called each frame to calculate and apply the avatar's movement
-     * based on the specific algorithm implementation. The method should handle
-     * collision detection with panel boundaries and obstacles.
-     * </p>
      * 
      * @param avatar the avatar to move
      * @param panelWidth the width of the game panel in pixels
